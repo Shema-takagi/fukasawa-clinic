@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>アクセス・お問い合わせ｜FUKASAWA Beauty クリニック</title>
+  <meta name="description" content="FUKASAWA Beauty クリニックへのアクセス情報（静岡県富士宮市大宮町）・診療時間・交通案内・無料カウンセリングのご予約フォームをご案内します。">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* ---- INFO GRID ---- */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin-bottom: 56px;
+    }
+    .info-card {
+      background: var(--color-white);
+      border-radius: var(--radius-lg);
+      padding: 32px 36px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--color-border);
+    }
+    .info-card-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--color-text);
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--color-border);
+    }
+    .info-card-title i { color: var(--color-pink); font-size: 18px; }
+    .info-row {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 16px;
+      font-size: 14px;
+    }
+    .info-label {
+      flex-shrink: 0;
+      width: 80px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--color-text-lt);
+      letter-spacing: .06em;
+      padding-top: 1px;
+    }
+    .info-value { color: var(--color-text); line-height: 1.8; }
+    .info-value a { color: var(--color-pink-dk); font-weight: 700; }
+    .info-value a:hover { text-decoration: underline; }
+
+    /* ---- HOURS TABLE ---- */
+    .hours-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .hours-table th,
+    .hours-table td {
+      padding: 10px 12px;
+      text-align: center;
+      border-bottom: 1px solid var(--color-border);
+    }
+    .hours-table thead th {
+      background: var(--color-beige-lt);
+      font-weight: 700;
+      font-size: 12px;
+      color: var(--color-text-md);
+    }
+    .hours-table .closed {
+      color: var(--color-text-lt);
+      font-size: 12px;
+    }
+    .hours-table .open {
+      color: var(--color-green-dk);
+      font-weight: 700;
+    }
+    .hours-table .holiday {
+      color: var(--color-pink-dk);
+    }
+    .hours-table tr:last-child td { border-bottom: none; }
+    .hours-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px; height: 24px;
+      border-radius: 50%;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .mark-open { background: var(--color-green-lt); color: var(--color-green-dk); }
+    .mark-closed { background: var(--color-pink-lt); color: var(--color-pink-dk); }
+
+    /* ---- MAP ---- */
+    .map-section {
+      margin-bottom: 72px;
+    }
+    .map-wrap {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--color-border);
+    }
+    .map-placeholder {
+      width: 100%;
+      height: 420px;
+      background: linear-gradient(135deg, var(--color-bg2) 0%, var(--color-green-lt) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      color: var(--color-green-dk);
+    }
+    .map-placeholder i { font-size: 48px; }
+    .map-placeholder p { font-size: 14px; color: var(--color-text-md); }
+    .map-placeholder a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--color-white);
+      border: 1.5px solid var(--color-green);
+      color: var(--color-green-dk);
+      padding: 10px 24px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 500;
+      margin-top: 8px;
+      transition: var(--transition);
+    }
+    .map-placeholder a:hover {
+      background: var(--color-green);
+      color: var(--color-white);
+    }
+
+    /* ---- ACCESS GUIDE ---- */
+    .access-guide {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 28px;
+    }
+    .access-item {
+      background: var(--color-white);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      border: 1px solid var(--color-border);
+      box-shadow: var(--shadow);
+    }
+    .access-item h4 {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--color-text);
+    }
+    .access-item h4 i { color: var(--color-pink); }
+    .access-item p { font-size: 13px; color: var(--color-text-md); line-height: 1.8; }
+
+    /* ---- CONTACT FORM ---- */
+    .contact-section {
+      scroll-margin-top: 90px;
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 56px;
+      align-items: start;
+    }
+    .contact-info h3 {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--color-text);
+      margin-bottom: 12px;
+    }
+    .contact-info p {
+      font-size: 14px;
+      color: var(--color-text-md);
+      line-height: 2;
+      margin-bottom: 28px;
+    }
+    .contact-tel-box {
+      background: var(--color-white);
+      border-radius: var(--radius-lg);
+      padding: 24px 28px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--color-border);
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .contact-tel-box .tel-label {
+      font-size: 12px;
+      color: var(--color-text-lt);
+      letter-spacing: .1em;
+      margin-bottom: 6px;
+    }
+    .contact-tel-box .tel-num {
+      font-family: var(--font-en);
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--color-pink-dk);
+      margin-bottom: 4px;
+    }
+    .contact-tel-box .tel-hours {
+      font-size: 12px;
+      color: var(--color-text-lt);
+    }
+    .contact-form-wrap {
+      background: var(--color-white);
+      border-radius: var(--radius-lg);
+      padding: 40px 44px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--color-border);
+    }
+    .form-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--color-text);
+      margin-bottom: 4px;
+    }
+    .form-subtitle {
+      font-size: 13px;
+      color: var(--color-text-lt);
+      margin-bottom: 28px;
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    .form-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--color-text);
+      margin-bottom: 8px;
+    }
+    .required-badge {
+      display: inline-block;
+      background: var(--color-pink);
+      color: var(--color-white);
+      font-size: 10px;
+      font-weight: 500;
+      padding: 2px 7px;
+      border-radius: 3px;
+      letter-spacing: .04em;
+    }
+    .optional-badge {
+      display: inline-block;
+      background: var(--color-beige-lt);
+      color: var(--color-beige);
+      font-size: 10px;
+      font-weight: 500;
+      padding: 2px 7px;
+      border-radius: 3px;
+      letter-spacing: .04em;
+    }
+    .form-input,
+    .form-select,
+    .form-textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius);
+      font-family: var(--font-ja);
+      font-size: 14px;
+      color: var(--color-text);
+      background: var(--color-bg);
+      transition: border-color var(--transition);
+      outline: none;
+    }
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      border-color: var(--color-pink);
+      background: var(--color-white);
+    }
+    .form-textarea { resize: vertical; min-height: 120px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--color-text-md);
+      margin-bottom: 24px;
+    }
+    .form-check input { margin-top: 2px; accent-color: var(--color-pink); }
+    .form-check a { color: var(--color-pink-dk); text-decoration: underline; }
+    .form-submit {
+      width: 100%;
+      padding: 16px;
+      background: var(--color-pink);
+      color: var(--color-white);
+      border: none;
+      border-radius: 999px;
+      font-family: var(--font-ja);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: .06em;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .form-submit:hover {
+      background: var(--color-pink-dk);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+    }
+    .form-note {
+      font-size: 11px;
+      color: var(--color-text-lt);
+      text-align: center;
+      margin-top: 14px;
+      line-height: 1.7;
+    }
+
+    /* ---- FAQ ---- */
+    .faq-list { max-width: 760px; margin: 0 auto; }
+    .faq-item {
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      margin-bottom: 12px;
+      overflow: hidden;
+      background: var(--color-white);
+    }
+    .faq-q {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 18px 24px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--color-text);
+      transition: background var(--transition);
+    }
+    .faq-q:hover { background: var(--color-bg2); }
+    .faq-q-mark {
+      flex-shrink: 0;
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: var(--color-pink);
+      color: var(--color-white);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-en);
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .faq-q-text { flex: 1; }
+    .faq-q-icon {
+      color: var(--color-text-lt);
+      font-size: 12px;
+      transition: transform var(--transition);
+    }
+    .faq-a {
+      display: none;
+      padding: 0 24px 18px 66px;
+      font-size: 13px;
+      color: var(--color-text-md);
+      line-height: 2;
+      border-top: 1px solid var(--color-border);
+      padding-top: 16px;
+    }
+
+    /* ---- RESPONSIVE ---- */
+    @media (max-width: 860px) {
+      .info-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .access-guide { grid-template-columns: 1fr; }
+      .contact-form-wrap { padding: 28px 24px; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .map-placeholder { height: 280px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="header">
+  <div class="container">
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-en">FUKASAWA Beauty</span>
+        <span class="logo-ja">フカサワ ビューティー クリニック</span>
+      </a>
+      <nav id="nav-desktop">
+        <ul class="nav-list">
+          <li><a href="index.html">ホーム</a></li>
+          <li><a href="menu.html">施術メニュー</a></li>
+          <li><a href="doctor.html">医師紹介</a></li>
+          <li><a href="access.html" class="active">アクセス</a></li>
+          <li><a href="#contact" class="nav-cta"><i class="fa-regular fa-calendar-check"></i>&nbsp;無料相談予約</a></li>
+        </ul>
+      </nav>
+      <button class="hamburger" id="hamburgerBtn" aria-label="メニュー">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <nav id="nav-mobile" style="display:none;">
+    <a href="index.html">ホーム</a>
+    <a href="menu.html">施術メニュー</a>
+    <a href="doctor.html">医師紹介</a>
+    <a href="access.html">アクセス</a>
+    <a href="#contact">無料相談予約</a>
+  </nav>
+</header>
+
+<!-- ===== PAGE HERO ===== -->
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb">
+      <a href="index.html">ホーム</a>
+      <i class="fa-solid fa-angle-right"></i>
+      <span>アクセス</span>
+    </nav>
+    <span class="tag">Access &amp; Contact</span>
+    <h1>アクセス・お問い合わせ</h1>
+    <p>静岡県富士宮市大宮町3-15 フジビルディング2F</p>
+  </div>
+</section>
+
+<!-- ===== CLINIC INFO ===== -->
+<main class="section">
+  <div class="container">
+
+    <!-- 基本情報 -->
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="info-card-title">
+          <i class="fa-solid fa-circle-info"></i>
+          クリニック基本情報
+        </div>
+        <div class="info-row">
+          <span class="info-label">クリニック名</span>
+          <span class="info-value">FUKASAWA Beauty クリニック</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">所在地</span>
+          <span class="info-value">〒418-0001<br>静岡県富士宮市大宮町3-15<br>フジビルディング 2F</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">電話番号</span>
+          <span class="info-value"><a href="tel:0544001234">0544-00-1234</a></span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">メール</span>
+          <span class="info-value"><a href="mailto:info@fukasawa-beauty.jp">info@fukasawa-beauty.jp</a></span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">診療形式</span>
+          <span class="info-value">完全予約制・完全個室</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">駐車場</span>
+          <span class="info-value">提携駐車場あり（フジビルディング地下P、30分無料）</span>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-card-title">
+          <i class="fa-regular fa-clock"></i>
+          診療時間
+        </div>
+        <table class="hours-table">
+          <thead>
+            <tr>
+              <th>曜日</th>
+              <th>午前</th>
+              <th>午後</th>
+              <th>最終受付</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>月・火・水・金</td>
+              <td class="open"><span class="hours-mark mark-open">○</span></td>
+              <td class="open"><span class="hours-mark mark-open">○</span></td>
+              <td>18:30</td>
+            </tr>
+            <tr>
+              <td>土曜日</td>
+              <td class="open"><span class="hours-mark mark-open">○</span></td>
+              <td class="open"><span class="hours-mark mark-open">○</span></td>
+              <td>17:30</td>
+            </tr>
+            <tr>
+              <td class="holiday">木・日・祝</td>
+              <td colspan="3" class="closed"><span class="hours-mark mark-closed">✕</span> 休診</td>
+            </tr>
+          </tbody>
+        </table>
+        <p style="font-size:12px; color:var(--color-text-lt); margin-top:14px; line-height:1.8;">
+          ※ 診療時間：月〜水・金 10:00〜19:00 / 土 10:00〜18:00<br>
+          ※ 年末年始・臨時休診はSNS・お知らせでご案内します。<br>
+          ※ カウンセリングのみのご予約も承っています。
+        </p>
+      </div>
+    </div>
+
+    <!-- MAP -->
+    <div class="map-section">
+      <div class="section-header">
+        <span class="tag">Map</span>
+        <h2 class="section-title" style="margin-bottom:4px;">アクセスマップ</h2>
+        <div class="divider divider--left"></div>
+      </div>
+      <div class="map-wrap">
+        <!-- 実際の運用ではGoogle Maps iframeを挿入 -->
+        <div class="map-placeholder">
+          <i class="fa-solid fa-map-location-dot"></i>
+          <p>静岡県富士宮市大宮町3-15 フジビルディング2F</p>
+          <a href="https://maps.google.com/?q=富士宮市大宮町" target="_blank" rel="noopener">
+            <i class="fa-brands fa-google"></i>
+            Google マップで開く
+          </a>
+        </div>
+      </div>
+
+      <!-- アクセス手段 -->
+      <div class="access-guide">
+        <div class="access-item">
+          <h4><i class="fa-solid fa-train"></i>電車・バスをご利用の方</h4>
+          <p>
+            JR身延線「富士宮駅」より徒歩約8分<br>
+            富士急バス「富士宮本町」停留所より徒歩3分
+          </p>
+        </div>
+        <div class="access-item">
+          <h4><i class="fa-solid fa-car"></i>お車をご利用の方</h4>
+          <p>
+            東名富士ICより国道139号経由 約30分<br>
+            フジビルディング地下駐車場をご利用ください（30分無料券進呈）
+          </p>
+        </div>
+        <div class="access-item">
+          <h4><i class="fa-solid fa-building"></i>クリニックへの入り方</h4>
+          <p>
+            フジビルディング正面玄関よりエレベーターで2Fへ。ドア右手に受付がございます。インターホンでお知らせください。
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== CONTACT FORM ===== -->
+    <section class="contact-section" id="contact">
+      <div class="section-header">
+        <span class="tag">Online Reservation</span>
+        <h2 class="section-title" style="margin-bottom:4px;">無料カウンセリング予約</h2>
+        <div class="divider divider--left"></div>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h3>お電話でのご予約</h3>
+          <p>
+            お急ぎの場合や、直接ご質問したい場合は<br>
+            お電話でも承っております。
+          </p>
+          <div class="contact-tel-box">
+            <div class="tel-label">TELEPHONE</div>
+            <div class="tel-num"><a href="tel:0544001234" style="color:inherit;">0544-00-1234</a></div>
+            <div class="tel-hours">受付時間 10:00〜18:00（木・日・祝 除く）</div>
+          </div>
+          <div style="background:var(--color-green-lt); border-radius:var(--radius); padding:16px 20px; font-size:13px; color:var(--color-green-dk); margin-top:0;">
+            <i class="fa-brands fa-line" style="font-size:16px; margin-right:8px;"></i>
+            <strong>LINE公式アカウント</strong>でもご予約・ご相談を承っています。<br>
+            <span style="color:var(--color-text-lt); font-size:12px;">@fukasawa-beauty でご検索ください</span>
+          </div>
+          <div style="margin-top:20px; background:var(--color-beige-lt); border-left:3px solid var(--color-beige); padding:14px 16px; border-radius:0 var(--radius) var(--radius) 0; font-size:12px; color:var(--color-text-md); line-height:1.9;">
+            <i class="fa-solid fa-circle-info" style="color:var(--color-beige); margin-right:6px;"></i>
+            カウンセリングは無料・完全予約制です。施術の強制は一切ありません。お気軽にご来院ください。
+          </div>
+        </div>
+
+        <div class="contact-form-wrap">
+          <div class="form-title">オンライン予約フォーム</div>
+          <div class="form-subtitle">ご予約・お問い合わせ内容をご入力ください</div>
+
+          <form id="contactForm" onsubmit="handleSubmit(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">
+                  お名前 <span class="required-badge">必須</span>
+                </label>
+                <input type="text" class="form-input" placeholder="深沢 美咲" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">
+                  ふりがな <span class="required-badge">必須</span>
+                </label>
+                <input type="text" class="form-input" placeholder="ふかさわ みさき" required>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">
+                  電話番号 <span class="required-badge">必須</span>
+                </label>
+                <input type="tel" class="form-input" placeholder="090-1234-5678" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">
+                  メールアドレス <span class="optional-badge">任意</span>
+                </label>
+                <input type="email" class="form-input" placeholder="example@mail.com">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">
+                ご希望の施術 <span class="required-badge">必須</span>
+              </label>
+              <select class="form-select" required>
+                <option value="" disabled selected>-- ご選択ください --</option>
+                <option>ヒアルロン酸注入</option>
+                <option>ボトックス注射</option>
+                <option>水光注射</option>
+                <option>ダーマペン4</option>
+                <option>フォトフェイシャルM22</option>
+                <option>医療レーザー脱毛</option>
+                <option>ハイフ（HIFU）</option>
+                <option>ケミカルピーリング</option>
+                <option>美容点滴・内服薬</option>
+                <option>まだ決まっていない（カウンセリングのみ）</option>
+                <option>その他</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">
+                ご希望の日程（第1希望） <span class="required-badge">必須</span>
+              </label>
+              <input type="date" class="form-input" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">
+                ご希望の時間帯 <span class="optional-badge">任意</span>
+              </label>
+              <select class="form-select">
+                <option value="">-- ご選択ください --</option>
+                <option>午前中（10:00〜12:00）</option>
+                <option>午後前半（12:00〜15:00）</option>
+                <option>午後後半（15:00〜17:00）</option>
+                <option>夕方（17:00〜）</option>
+                <option>いつでも可</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">
+                ご質問・ご要望 <span class="optional-badge">任意</span>
+              </label>
+              <textarea class="form-textarea" placeholder="ご不安なことやご要望があればお気軽にご記入ください。"></textarea>
+            </div>
+
+            <div class="form-check">
+              <input type="checkbox" id="privacy" required>
+              <label for="privacy">
+                <a href="#">プライバシーポリシー</a>に同意します。当クリニックからのご連絡のみに使用し、第三者への提供は行いません。
+              </label>
+            </div>
+
+            <button type="submit" class="form-submit">
+              <i class="fa-regular fa-paper-plane"></i>
+              予約申し込みを送信する
+            </button>
+            <p class="form-note">
+              ※ 送信後、確認メール（または電話）にて詳細をご案内します。<br>
+              ※ 2営業日以内にご連絡いたします。お急ぎの場合はお電話ください。
+            </p>
+          </form>
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<!-- ===== FAQ ===== -->
+<section class="section section--alt">
+  <div class="container">
+    <div class="section-header text-center">
+      <span class="tag">FAQ</span>
+      <h2 class="section-title">よくあるご質問</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="faq-list">
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <div class="faq-q-mark">Q</div>
+          <div class="faq-q-text">初めてですが、カウンセリングだけでも大丈夫ですか？</div>
+          <i class="fa-solid fa-chevron-down faq-q-icon"></i>
+        </div>
+        <div class="faq-a">
+          はい、もちろんです。カウンセリングは無料・完全予約制で承っています。施術のご予約がなくても、まず相談だけでも気軽にお越しください。無理な勧誘や押し売りは一切行いません。
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <div class="faq-q-mark">Q</div>
+          <div class="faq-q-text">支払い方法は何が使えますか？</div>
+          <i class="fa-solid fa-chevron-down faq-q-icon"></i>
+        </div>
+        <div class="faq-a">
+          現金・各種クレジットカード（VISA・Mastercard・JCB・AMEX）・電子マネー（PayPay・交通系IC）・医療ローン（最大48回払い）に対応しています。
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <div class="faq-q-mark">Q</div>
+          <div class="faq-q-text">施術後のアフターフォローはありますか？</div>
+          <i class="fa-solid fa-chevron-down faq-q-icon"></i>
+        </div>
+        <div class="faq-a">
+          はい、全施術にアフターフォローが含まれています。施術後に気になること・ご不安があれば、LINE・お電話・再診でいつでもご相談ください。施術後1週間以内の相談は無料で対応しています。
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <div class="faq-q-mark">Q</div>
+          <div class="faq-q-text">ダウンタイム中の過ごし方について教えてください。</div>
+          <i class="fa-solid fa-chevron-down faq-q-icon"></i>
+        </div>
+        <div class="faq-a">
+          施術ごとに異なりますが、基本的に当日は激しい運動・飲酒・サウナはお控えください。詳細は施術当日にアフターケアシートをお渡しし、院長が丁寧に説明します。
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <div class="faq-q-mark">Q</div>
+          <div class="faq-q-text">男性でも来院できますか？</div>
+          <i class="fa-solid fa-chevron-down faq-q-icon"></i>
+        </div>
+        <div class="faq-a">
+          はい、男性の患者様も歓迎しています。ニキビ跡・毛穴・エラボトックス・脱毛など、男性のお悩みにも幅広く対応しています。
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <div class="faq-q-mark">Q</div>
+          <div class="faq-q-text">未成年でも施術を受けられますか？</div>
+          <i class="fa-solid fa-chevron-down faq-q-icon"></i>
+        </div>
+        <div class="faq-a">
+          18歳未満の方は、保護者の方の同意書が必要です。カウンセリングには保護者の方とご一緒にお越しいただくことを推奨しています。施術の種類によっては年齢制限がある場合もございますので、事前にお問い合わせください。
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="logo" style="margin-bottom:0;">
+          <span class="logo-en">FUKASAWA Beauty</span>
+          <span class="logo-ja">フカサワ ビューティー クリニック</span>
+        </div>
+        <p>
+          静岡県富士宮市大宮町3-15<br>
+          フジビルディング 2F<br>
+          TEL : 0544-00-1234<br>
+          info@fukasawa-beauty.jp
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>MENU</h4>
+        <ul>
+          <li><a href="index.html">ホーム</a></li>
+          <li><a href="menu.html">施術メニュー</a></li>
+          <li><a href="doctor.html">医師紹介</a></li>
+          <li><a href="access.html">アクセス</a></li>
+          <li><a href="#contact">無料相談予約</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>HOURS</h4>
+        <address>
+          月・火・水・金 10:00〜19:00<br>
+          土 10:00〜18:00<br>
+          木・日・祝 休診
+        </address>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 FUKASAWA Beauty クリニック All Rights Reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ハンバーガー
+  const btn = document.getElementById('hamburgerBtn');
+  const nav = document.getElementById('nav-mobile');
+  let open = false;
+  btn.addEventListener('click', () => {
+    open = !open;
+    nav.style.display = open ? 'flex' : 'none';
+    nav.className = open ? 'nav-mobile' : '';
+  });
+
+  // FAQ アコーディオン
+  function toggleFaq(el) {
+    const ans = el.nextElementSibling;
+    const icon = el.querySelector('.faq-q-icon');
+    const isOpen = ans.style.display === 'block';
+    // 全部閉じる
+    document.querySelectorAll('.faq-a').forEach(a => a.style.display = 'none');
+    document.querySelectorAll('.faq-q-icon').forEach(i => i.style.transform = 'rotate(0deg)');
+    if (!isOpen) {
+      ans.style.display = 'block';
+      icon.style.transform = 'rotate(180deg)';
+    }
+  }
+
+  // フォーム送信（デモ）
+  function handleSubmit(e) {
+    e.preventDefault();
+    const form = document.getElementById('contactForm');
+    form.innerHTML = `
+      <div style="text-align:center; padding:40px 20px;">
+        <div style="width:72px;height:72px;border-radius:50%;background:var(--color-green-lt);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:32px;color:var(--color-green-dk);">
+          <i class="fa-solid fa-circle-check"></i>
+        </div>
+        <h3 style="font-size:20px;font-weight:700;color:var(--color-text);margin-bottom:12px;">送信が完了しました</h3>
+        <p style="font-size:14px;color:var(--color-text-md);line-height:2;">
+          ご予約申し込みをありがとうございます。<br>
+          確認メールを送信しました。<br>
+          2営業日以内にご連絡いたします。
+        </p>
+        <p style="font-size:13px;color:var(--color-text-lt);margin-top:16px;">
+          お急ぎの場合は <strong>0544-00-1234</strong> までお電話ください。
+        </p>
+      </div>
+    `;
+  }
+</script>
+</body>
+</html>

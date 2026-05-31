@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>医師紹介｜FUKASAWA Beauty クリニック</title>
+  <meta name="description" content="FUKASAWA Beauty クリニック院長・深沢美咲のプロフィール・経歴・資格・患者様へのメッセージをご紹介します。">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* ---- DOCTOR PROFILE ---- */
+    .doctor-profile {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 60px;
+      align-items: start;
+      margin-bottom: 80px;
+    }
+    .doctor-photo-wrap {
+      position: sticky;
+      top: 90px;
+    }
+    .doctor-photo {
+      width: 100%;
+      aspect-ratio: 3/4;
+      border-radius: 24px;
+      background: linear-gradient(145deg, var(--color-pink-lt) 0%, var(--color-beige-lt) 50%, var(--color-green-lt) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 80px;
+      color: rgba(212,144,154,.45);
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+    .doctor-name-card {
+      background: var(--color-white);
+      border-radius: var(--radius-lg);
+      padding: 24px 28px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--color-border);
+    }
+    .doctor-name-ja {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--color-text);
+      margin-bottom: 4px;
+    }
+    .doctor-name-yomi {
+      font-size: 12px;
+      color: var(--color-text-lt);
+      letter-spacing: .15em;
+      margin-bottom: 12px;
+    }
+    .doctor-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--color-pink-dk);
+      background: var(--color-pink-lt);
+      padding: 5px 14px;
+      border-radius: 999px;
+      letter-spacing: .06em;
+    }
+    .cert-list { margin-top: 16px; }
+    .cert-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--color-text-md);
+      padding: 6px 0;
+      border-bottom: 1px dashed var(--color-border);
+    }
+    .cert-item:last-child { border-bottom: none; }
+    .cert-item i { color: var(--color-green-dk); font-size: 11px; }
+
+    /* ---- MESSAGE ---- */
+    .message-block {
+      background: linear-gradient(135deg, var(--color-bg2) 0%, var(--color-pink-lt) 100%);
+      border-radius: var(--radius-lg);
+      padding: 40px 44px;
+      margin-bottom: 40px;
+      position: relative;
+    }
+    .message-block::before {
+      content: '\f10d';
+      font-family: 'Font Awesome 6 Free';
+      font-weight: 900;
+      position: absolute;
+      top: 24px; left: 28px;
+      font-size: 40px;
+      color: rgba(212,144,154,.25);
+    }
+    .message-block p {
+      font-size: 15px;
+      line-height: 2.2;
+      color: var(--color-text);
+      position: relative;
+      z-index: 1;
+    }
+    .message-sign {
+      text-align: right;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--color-text-md);
+      margin-top: 20px;
+    }
+
+    /* ---- CAREER ---- */
+    .career-section { margin-bottom: 40px; }
+    .career-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--color-text);
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--color-border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .career-title i { color: var(--color-pink); }
+    .career-timeline { position: relative; padding-left: 24px; }
+    .career-timeline::before {
+      content: '';
+      position: absolute;
+      left: 7px; top: 8px; bottom: 8px;
+      width: 2px;
+      background: var(--color-border);
+    }
+    .career-item {
+      position: relative;
+      margin-bottom: 20px;
+    }
+    .career-item::before {
+      content: '';
+      position: absolute;
+      left: -20px; top: 7px;
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--color-pink);
+      border: 2px solid var(--color-white);
+      box-shadow: 0 0 0 2px var(--color-pink-lt);
+    }
+    .career-year {
+      font-family: var(--font-en);
+      font-size: 12px;
+      color: var(--color-pink-dk);
+      font-weight: 600;
+      letter-spacing: .06em;
+      margin-bottom: 2px;
+    }
+    .career-event {
+      font-size: 14px;
+      color: var(--color-text);
+      font-weight: 500;
+    }
+    .career-note {
+      font-size: 12px;
+      color: var(--color-text-lt);
+      margin-top: 2px;
+    }
+
+    /* ---- PHILOSOPHY ---- */
+    .philosophy-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 16px;
+    }
+    .philosophy-card {
+      background: var(--color-white);
+      border-radius: var(--radius-lg);
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--color-border);
+    }
+    .philosophy-num {
+      font-family: var(--font-en);
+      font-size: 42px;
+      font-weight: 600;
+      color: var(--color-pink-lt);
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+    .philosophy-card h4 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--color-text);
+      margin-bottom: 10px;
+    }
+    .philosophy-card p {
+      font-size: 12px;
+      color: var(--color-text-lt);
+      line-height: 1.8;
+    }
+
+    /* ---- VOICE / REVIEW ---- */
+    .voice-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .voice-card {
+      background: var(--color-white);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--color-border);
+    }
+    .voice-stars {
+      color: #f4b942;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+    .voice-text {
+      font-size: 13px;
+      color: var(--color-text-md);
+      line-height: 1.9;
+      margin-bottom: 14px;
+    }
+    .voice-from {
+      font-size: 11px;
+      color: var(--color-text-lt);
+      border-top: 1px solid var(--color-border);
+      padding-top: 10px;
+    }
+
+    /* ---- RESPONSIVE ---- */
+    @media (max-width: 900px) {
+      .doctor-profile { grid-template-columns: 1fr; }
+      .doctor-photo-wrap { position: static; max-width: 280px; margin: 0 auto 32px; }
+      .philosophy-grid { grid-template-columns: 1fr 1fr; }
+      .voice-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .philosophy-grid { grid-template-columns: 1fr; }
+      .message-block { padding: 28px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="header">
+  <div class="container">
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-en">FUKASAWA Beauty</span>
+        <span class="logo-ja">フカサワ ビューティー クリニック</span>
+      </a>
+      <nav id="nav-desktop">
+        <ul class="nav-list">
+          <li><a href="index.html">ホーム</a></li>
+          <li><a href="menu.html">施術メニュー</a></li>
+          <li><a href="doctor.html" class="active">医師紹介</a></li>
+          <li><a href="access.html">アクセス</a></li>
+          <li><a href="access.html#contact" class="nav-cta"><i class="fa-regular fa-calendar-check"></i>&nbsp;無料相談予約</a></li>
+        </ul>
+      </nav>
+      <button class="hamburger" id="hamburgerBtn" aria-label="メニュー">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <nav id="nav-mobile" style="display:none;">
+    <a href="index.html">ホーム</a>
+    <a href="menu.html">施術メニュー</a>
+    <a href="doctor.html">医師紹介</a>
+    <a href="access.html">アクセス</a>
+    <a href="access.html#contact">無料相談予約</a>
+  </nav>
+</header>
+
+<!-- ===== PAGE HERO ===== -->
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb">
+      <a href="index.html">ホーム</a>
+      <i class="fa-solid fa-angle-right"></i>
+      <span>医師紹介</span>
+    </nav>
+    <span class="tag">Our Doctor</span>
+    <h1>医師紹介</h1>
+    <p>院長・深沢美咲のご紹介</p>
+  </div>
+</section>
+
+<!-- ===== DOCTOR PROFILE ===== -->
+<main class="section">
+  <div class="container">
+    <div class="doctor-profile">
+
+      <!-- 写真・名刺 -->
+      <div class="doctor-photo-wrap">
+        <div class="doctor-photo">
+          <i class="fa-solid fa-user-doctor"></i>
+        </div>
+        <div class="doctor-name-card">
+          <div class="doctor-name-ja">深沢 美咲</div>
+          <div class="doctor-name-yomi">ふかさわ みさき</div>
+          <div class="doctor-title">
+            <i class="fa-solid fa-stethoscope"></i>
+            院長・医学博士
+          </div>
+          <ul class="cert-list">
+            <li class="cert-item"><i class="fa-solid fa-circle-check"></i>日本美容外科学会（JSAS）会員</li>
+            <li class="cert-item"><i class="fa-solid fa-circle-check"></i>日本形成外科学会 専門医</li>
+            <li class="cert-item"><i class="fa-solid fa-circle-check"></i>日本皮膚科学会 会員</li>
+            <li class="cert-item"><i class="fa-solid fa-circle-check"></i>アラガン社 ボトックスビスタ認定医</li>
+            <li class="cert-item"><i class="fa-solid fa-circle-check"></i>Candela社 ジェントルレーズ認定医</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- テキスト -->
+      <div class="doctor-text">
+
+        <!-- メッセージ -->
+        <span class="tag">Message</span>
+        <h2 class="section-title" style="margin-bottom:4px;">患者様へのメッセージ</h2>
+        <div class="divider divider--left"></div>
+
+        <div class="message-block">
+          <p>
+            美容医療との出会いは、形成外科での勤務時代に遡ります。傷跡の修復や再建手術を手がけるなかで、「外見のコンプレックスを解消することで、その人の人生がどれほど前向きに変わるか」を間近で感じてきました。
+          </p>
+          <p style="margin-top:16px;">
+            美しくなりたいという気持ちは、とても自然で純粋な願いだと思います。しかし医療である以上、安全性・効果・自然な仕上がりは絶対に妥協できません。そのために私は一人ひとりのお顔の骨格・筋肉・皮膚の状態を丁寧に観察し、「その方だけのオーダーメイド治療」を心がけています。
+          </p>
+          <p style="margin-top:16px;">
+            富士山の麓、富士宮でクリニックを開いて12年。地域の皆様に「ここに来てよかった」と思っていただけるクリニックを目指し、これからも真摯に向き合い続けます。どうぞお気軽にご相談ください。
+          </p>
+          <div class="message-sign">院長 深沢 美咲</div>
+        </div>
+
+        <!-- 経歴 -->
+        <div class="career-section">
+          <div class="career-title">
+            <i class="fa-solid fa-graduation-cap"></i>
+            経歴・学歴
+          </div>
+          <div class="career-timeline">
+            <div class="career-item">
+              <div class="career-year">2002</div>
+              <div class="career-event">国際医療福祉大学医学部 卒業</div>
+            </div>
+            <div class="career-item">
+              <div class="career-year">2002〜2006</div>
+              <div class="career-event">静岡市立病院 形成外科 勤務</div>
+              <div class="career-note">傷跡・熱傷・先天異常の治療に従事</div>
+            </div>
+            <div class="career-item">
+              <div class="career-year">2006〜2010</div>
+              <div class="career-event">東京女子医科大学病院 形成外科 勤務</div>
+              <div class="career-note">日本形成外科学会専門医 取得</div>
+            </div>
+            <div class="career-item">
+              <div class="career-year">2010〜2013</div>
+              <div class="career-event">都内美容外科クリニック 勤務</div>
+              <div class="career-note">注入・レーザー治療・美容外科手術を幅広く習得</div>
+            </div>
+            <div class="career-item">
+              <div class="career-year">2014</div>
+              <div class="career-event">FUKASAWA Beauty クリニック 開院（院長就任）</div>
+            </div>
+            <div class="career-item">
+              <div class="career-year">2018</div>
+              <div class="career-event">医学博士号 取得（静岡大学大学院）</div>
+              <div class="career-note">研究テーマ：非外科的アンチエイジング治療の効果検証</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 所属学会・認定資格 -->
+        <div class="career-section">
+          <div class="career-title">
+            <i class="fa-solid fa-award"></i>
+            所属学会・認定資格
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div style="background:var(--color-bg2); border-radius:var(--radius); padding:14px 16px; font-size:13px; color:var(--color-text-md);">
+              <i class="fa-solid fa-circle-check" style="color:var(--color-green-dk); margin-right:8px;"></i>日本美容外科学会（JSAS）会員
+            </div>
+            <div style="background:var(--color-bg2); border-radius:var(--radius); padding:14px 16px; font-size:13px; color:var(--color-text-md);">
+              <i class="fa-solid fa-circle-check" style="color:var(--color-green-dk); margin-right:8px;"></i>日本形成外科学会 専門医
+            </div>
+            <div style="background:var(--color-bg2); border-radius:var(--radius); padding:14px 16px; font-size:13px; color:var(--color-text-md);">
+              <i class="fa-solid fa-circle-check" style="color:var(--color-green-dk); margin-right:8px;"></i>日本皮膚科学会 会員
+            </div>
+            <div style="background:var(--color-bg2); border-radius:var(--radius); padding:14px 16px; font-size:13px; color:var(--color-text-md);">
+              <i class="fa-solid fa-circle-check" style="color:var(--color-green-dk); margin-right:8px;"></i>日本抗加齢医学会 会員
+            </div>
+            <div style="background:var(--color-bg2); border-radius:var(--radius); padding:14px 16px; font-size:13px; color:var(--color-text-md);">
+              <i class="fa-solid fa-circle-check" style="color:var(--color-green-dk); margin-right:8px;"></i>アラガン社 ボトックスビスタ認定医
+            </div>
+            <div style="background:var(--color-bg2); border-radius:var(--radius); padding:14px 16px; font-size:13px; color:var(--color-text-md);">
+              <i class="fa-solid fa-circle-check" style="color:var(--color-green-dk); margin-right:8px;"></i>Candela社 GentleLase 認定医
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ===== 診療理念 ===== -->
+    <section style="margin-bottom:80px;">
+      <div class="section-header text-center">
+        <span class="tag">Philosophy</span>
+        <h2 class="section-title">診療理念</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="philosophy-grid">
+        <div class="philosophy-card">
+          <div class="philosophy-num">01</div>
+          <h4>安全性の最優先</h4>
+          <p>使用する機器・薬剤はすべて正規品・認定品のみ。施術前の丁寧な問診・アレルギー確認で、副作用リスクを最小化します。</p>
+        </div>
+        <div class="philosophy-card">
+          <div class="philosophy-num">02</div>
+          <h4>その方らしい仕上がり</h4>
+          <p>「やり過ぎない」「バレない」美容医療を目指します。ナチュラルで自然な美しさを大切にした施術を提供します。</p>
+        </div>
+        <div class="philosophy-card">
+          <div class="philosophy-num">03</div>
+          <h4>丁寧な説明と納得</h4>
+          <p>施術のメリット・デメリット・リスクをわかりやすくお伝えし、患者様が納得した上で施術を行います。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 患者様の声 ===== -->
+    <section>
+      <div class="section-header text-center">
+        <span class="tag">Patient Voice</span>
+        <h2 class="section-title">患者様の声</h2>
+        <div class="divider"></div>
+        <p class="section-sub">実際にご来院いただいた方々からのご感想（一部抜粋）</p>
+      </div>
+      <div class="voice-grid">
+        <div class="voice-card">
+          <div class="voice-stars">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="voice-text">
+            「初めてのヒアルロン酸でとても不安でしたが、院長先生が細かく説明してくださり安心できました。仕上がりも自然で、友人に気づかれないほど。また相談に来ます！」
+          </p>
+          <div class="voice-from">30代女性 / ヒアルロン酸注入</div>
+        </div>
+        <div class="voice-card">
+          <div class="voice-stars">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="voice-text">
+            「完全個室で受付から帰りまで誰とも顔を合わせないのがとても助かります。ダーマペンで毛穴が劇的に目立たなくなり、すっぴんに自信が持てるようになりました。」
+          </p>
+          <div class="voice-from">20代女性 / ダーマペン4</div>
+        </div>
+        <div class="voice-card">
+          <div class="voice-stars">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+          </div>
+          <p class="voice-text">
+            「脱毛を5回コースで通っていますが、毎回痛みが少なく快適です。スタッフの方も丁寧で清潔感があり、女性ひとりで来やすいクリニックです。」
+          </p>
+          <div class="voice-from">40代女性 / 医療レーザー脱毛</div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<!-- ===== CTA ===== -->
+<section style="background:linear-gradient(135deg, var(--color-bg3) 0%, var(--color-pink-lt) 100%); padding:72px 0; text-align:center;">
+  <div class="container">
+    <span class="tag">Free Consultation</span>
+    <h2 class="section-title" style="margin-bottom:8px;">院長に直接ご相談ください</h2>
+    <div class="divider"></div>
+    <p style="font-size:14px; color:var(--color-text-md); margin-bottom:32px; line-height:2;">
+      カウンセリングは完全無料・完全予約制です。<br>
+      施術の有無を問わず、お悩みだけでも気軽にお聞かせください。
+    </p>
+    <div style="display:flex; gap:16px; justify-content:center; flex-wrap:wrap;">
+      <a href="access.html#contact" class="btn btn-primary" style="font-size:15px; padding:15px 36px;">
+        <i class="fa-regular fa-calendar-check"></i>&nbsp;無料カウンセリングを予約する
+      </a>
+      <a href="tel:0544001234" class="btn btn-outline" style="font-size:15px; padding:15px 36px;">
+        <i class="fa-solid fa-phone"></i>&nbsp;0544-00-1234
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="logo" style="margin-bottom:0;">
+          <span class="logo-en">FUKASAWA Beauty</span>
+          <span class="logo-ja">フカサワ ビューティー クリニック</span>
+        </div>
+        <p>
+          静岡県富士宮市大宮町3-15<br>
+          フジビルディング 2F<br>
+          TEL : 0544-00-1234<br>
+          info@fukasawa-beauty.jp
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>MENU</h4>
+        <ul>
+          <li><a href="index.html">ホーム</a></li>
+          <li><a href="menu.html">施術メニュー</a></li>
+          <li><a href="doctor.html">医師紹介</a></li>
+          <li><a href="access.html">アクセス</a></li>
+          <li><a href="access.html#contact">無料相談予約</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>HOURS</h4>
+        <address>
+          月・火・水・金 10:00〜19:00<br>
+          土 10:00〜18:00<br>
+          木・日・祝 休診
+        </address>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 FUKASAWA Beauty クリニック All Rights Reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const btn = document.getElementById('hamburgerBtn');
+  const nav = document.getElementById('nav-mobile');
+  let open = false;
+  btn.addEventListener('click', () => {
+    open = !open;
+    nav.style.display = open ? 'flex' : 'none';
+    nav.className = open ? 'nav-mobile' : '';
+  });
+</script>
+</body>
+</html>
